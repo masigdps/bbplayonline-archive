@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baldi HTML Mods — YCTP Challenge!</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+  :root{
+    --bg:#1a1a1a;
+    --line:#2b2b2b;
+    --line-2:#4a4a4a;
+    --text:#f0f0f0;
+    --muted:#8a8a8a;
+    --green:#4caf50;
+    --green-2:#57bb5b;
+    --red:#ef4444;
+    --gold:#ffd54f;
+    --radius:4px;
+  }
+
+  .mascot-wrap{
+    position:fixed;
+    top:-15px;
+    right:30px;
+    width:360px;
+    z-index:90;
+    pointer-events:none;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .side-mascot{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+
+  .mascot-label{
+    margin-top:-45px;
+    padding:4px 12px;
+    border-radius:var(--radius);
+    background:rgba(26,26,26,.85);
+    border:1px solid var(--line-2);
+    color:#fff;
+    font-size:14px;
+    font-weight:700;
+    text-align:center;
+    text-shadow:0 2px 4px rgba(0,0,0,.85);
+    pointer-events:auto;
+    cursor:pointer;
+    transition:border-color .15s ease, background-color .15s ease;
+  }
+
+  .mascot-label:hover{
+    border-color:var(--green);
+    background:rgba(38,38,38,.95);
+  }
+
+  @media (max-width:1650px){
+    .mascot-wrap{
+      width:260px;
+      right:20px;
+    }
+  }
+
+  @media (max-width:1400px){
+    .mascot-wrap{
+      display:none;
+    }
+  }
+
+  *{box-sizing:border-box}
+
+  html,body{min-height:100%}
+
+  html{
+    background:var(--bg) url("../background.png") center / cover no-repeat fixed;
+  }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    padding:0;
+    background:rgba(20,20,20,.78);
+    color:var(--text);
+    font-family:'Comic Relief', 'Comic Sans MS', cursive, sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  button{font-family:inherit}
+  a{color:inherit;text-decoration:none}
+
+  .corner-title{
+    position:fixed;
+    top:16px;
+    left:20px;
+    z-index:100;
+    margin:0;
+    font-size:18px;
+    font-weight:700;
+    color:#fff;
+    text-shadow:0 2px 6px rgba(0,0,0,.85);
+    pointer-events:none;
+  }
+
+  @media (max-width:760px){
+    .corner-title{
+      position:static;
+      text-align:center;
+      margin-bottom:14px;
+      font-size:16px;
+    }
+  }
+
+  .wrap{
+    max-width:860px;
+    margin:0 auto;
+    padding:44px 24px 64px;
+    position:relative;
+    z-index:2;
+  }
+
+  .ny-header{
+    text-align:center;
+    background:rgba(26,26,26,.9);
+    border:1px solid var(--line-2);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-bottom:24px;
+  }
+
+  .ny-header h1{
+    margin:0 0 6px;
+    font-size:26px;
+    color:#fff;
+  }
+
+  .ny-header p{
+    margin:0 0 14px;
+    color:var(--muted);
+    font-size:14px;
+  }
+
+  .countdown-box{
+    display:inline-flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .cd-item{
+    background:#111;
+    border:1px solid var(--line-2);
+    border-radius:var(--radius);
+    padding:8px 14px;
+    min-width:76px;
+    text-align:center;
+  }
+
+  .cd-num{
+    display:block;
+    font-size:20px;
+    font-weight:700;
+    color:var(--green);
+  }
+
+  .cd-lbl{
+    font-size:10px;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+
+  .yctp-tablet{
+    background:#1fa83b;
+    border:8px solid #0e591d;
+    border-radius:18px;
+    padding:18px;
+    box-shadow:0 18px 45px rgba(0,0,0,.85), inset 0 4px 0 rgba(255,255,255,.3);
+    transition:background-color .2s ease, border-color .2s ease;
+  }
+
+  .yctp-tablet.angry{
+    background:#c62828;
+    border-color:#691212;
+  }
+
+  .yctp-tablet.shake{
+    animation:tabletShake .32s ease;
+  }
+
+  @keyframes tabletShake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-10px) rotate(-1deg)}
+    40%{transform:translateX(10px) rotate(1deg)}
+    60%{transform:translateX(-6px)}
+    80%{transform:translateX(6px)}
+  }
+
+  .yctp-top-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:14px;
+    padding:0 4px;
+  }
+
+  .yctp-brand{
+    font-size:20px;
+    font-weight:700;
+    color:#fff;
+    text-shadow:2px 2px 0 #0e591d;
+    letter-spacing:.5px;
+  }
+
+  .yctp-tablet.angry .yctp-brand{
+    text-shadow:2px 2px 0 #691212;
+  }
+
+  .yctp-counters{
+    display:flex;
+    gap:8px;
+    font-size:13px;
+    font-weight:700;
+  }
+
+  .yctp-badge{
+    background:rgba(0,0,0,.35);
+    border:2px solid rgba(255,255,255,.35);
+    border-radius:6px;
+    padding:4px 10px;
+    color:#fff;
+  }
+
+  .yctp-body{
+    display:grid;
+    grid-template-columns:1.25fr 1fr;
+    gap:16px;
+    align-items:stretch;
+  }
+
+  @media (max-width:680px){
+    .yctp-body{
+      grid-template-columns:1fr;
+    }
+  }
+
+  .yctp-lcd{
+    background:#fff9c4;
+    border:6px solid #0e591d;
+    border-radius:10px;
+    padding:18px 16px;
+    color:#111;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    box-shadow:inset 0 4px 10px rgba(0,0,0,.22);
+    min-height:240px;
+  }
+
+  .yctp-tablet.angry .yctp-lcd{
+    background:#ffcdd2;
+    border-color:#691212;
+  }
+
+  .lcd-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:14px;
+    font-weight:700;
+    color:#1b5e20;
+    border-bottom:2px dashed rgba(0,0,0,.2);
+    padding-bottom:8px;
+  }
+
+  .yctp-tablet.angry .lcd-head{
+    color:#b71c1c;
+  }
+
+  .lcd-math{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:18px 0;
+  }
+
+  .lcd-question{
+    font-size:34px;
+    font-weight:700;
+    color:#000;
+  }
+
+  .lcd-input-box{
+    min-width:110px;
+    height:52px;
+    padding:0 12px;
+    background:#fff;
+    border:4px solid #1b5e20;
+    border-radius:6px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    font-weight:700;
+    color:#000;
+  }
+
+  .yctp-tablet.angry .lcd-input-box{
+    border-color:#b71c1c;
+    color:#b71c1c;
+  }
+
+  .lcd-speech{
+    background:rgba(255,255,255,.75);
+    border:2px solid rgba(0,0,0,.2);
+    border-radius:6px;
+    padding:8px 10px;
+    font-size:14px;
+    font-weight:700;
+    text-align:center;
+    color:#111;
+  }
+
+  .yctp-pad-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    background:#147a29;
+    border:4px solid #0e591d;
+    border-radius:10px;
+    padding:10px;
+  }
+
+  .yctp-tablet.angry .yctp-pad-grid{
+    background:#8e1919;
+    border-color:#691212;
+  }
+
+  .pad-btn{
+    height:48px;
+    background:#f5f5f5;
+    border:2px solid #222;
+    border-radius:8px;
+    font-size:21px;
+    font-weight:700;
+    color:#111;
+    cursor:pointer;
+    box-shadow:0 4px 0 #757575;
+    transition:transform .06s ease, box-shadow .06s ease;
+  }
+
+  .pad-btn:active{
+    transform:translateY(3px);
+    box-shadow:0 1px 0 #757575;
+  }
+
+  .pad-btn.btn-clear{
+    background:#ffb74d;
+    box-shadow:0 4px 0 #e65100;
+  }
+
+  .pad-btn.btn-minus{
+    background:#90caf9;
+    box-shadow:0 4px 0 #1565c0;
+  }
+
+  .pad-btn.btn-ok{
+    grid-column:span 3;
+    height:50px;
+    background:#4caf50;
+    color:#fff;
+    font-size:22px;
+    box-shadow:0 4px 0 #1b5e20;
+  }
+
+  .pad-btn.btn-ok:active{
+    box-shadow:0 1px 0 #1b5e20;
+  }
+
+  .yctp-footer-bar{
+    margin-top:14px;
+    display:flex;
+    justify-content:center;
+  }
+
+  .yctp-reset-btn{
+    width:100%;
+    height:40px;
+    background:#111;
+    border:2px solid #fff;
+    border-radius:8px;
+    color:#fff;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    transition:background-color .15s ease;
+  }
+
+  .yctp-reset-btn:hover{
+    background:#222;
+  }
+
+  #snowCanvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    pointer-events:none;
+    z-index:9999;
+  }
+
+  #f12Screamer{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000;
+    z-index:999999;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+
+  #f12Screamer.active{
+    display:flex;
+  }
+
+  #f12Screamer img{
+    width:100vw;
+    height:100vh;
+    object-fit:cover;
+    animation:jumpscareShake 0.08s infinite;
+  }
+
+  @keyframes jumpscareShake{
+    0%{transform:scale(1.05) translate(-8px, 6px) rotate(-2deg)}
+    25%{transform:scale(1.15) translate(8px, -6px) rotate(2deg)}
+    50%{transform:scale(1.08) translate(-6px, -8px) rotate(-1deg)}
+    75%{transform:scale(1.18) translate(6px, 8px) rotate(1deg)}
+    100%{transform:scale(1.05) translate(0, 0) rotate(0deg)}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="snowCanvas"></canvas>
+
+<div class="wrap">
+  <div class="corner-title">PLAY WITH Baldi IN Google! HA-HA-HA! (archive site)</div>
+  <div class="mascot-wrap">
+    <img src="../TV.png?v=2" alt="Baldi" class="side-mascot">
+    <a href="/" class="mascot-label">Back to Portal 🏠</a>
+  </div>
+
+  <div class="ny-header">
+    <h1>🎄 Happy New Year from Baldi HTML Mods! 🎄</h1>
+    <p>Countdown to the New Year & Holiday Mini-Event</p>
+    <div class="countdown-box">
+      <div class="cd-item"><span class="cd-num" id="cdDays">00</span><span class="cd-lbl">Days</span></div>
+      <div class="cd-item"><span class="cd-num" id="cdHours">00</span><span class="cd-lbl">Hours</span></div>
+      <div class="cd-item"><span class="cd-num" id="cdMins">00</span><span class="cd-lbl">Minutes</span></div>
+      <div class="cd-item"><span class="cd-num" id="cdSecs">00</span><span class="cd-lbl">Seconds</span></div>
+    </div>
+  </div>
+
+  <div class="yctp-tablet" id="yctpTablet">
+    <div class="yctp-top-bar">
+      <div class="yctp-brand">YOU CAN THINK PAD™</div>
+      <div class="yctp-counters">
+        <div class="yctp-badge">MODE: <span id="stageLabel">+ / -</span></div>
+        <div class="yctp-badge">SOLVED: <span id="solvedCount">0</span></div>
+        <div class="yctp-badge">BEST: <span id="bestCount">0</span></div>
+      </div>
+    </div>
+
+    <div class="yctp-body">
+      <div class="yctp-lcd">
+        <div class="lcd-head">
+          <span id="problemTitle">PROBLEM #1</span>
+          <span id="difficultyTag">STAGE 1</span>
+        </div>
+
+        <div class="lcd-math">
+          <span class="lcd-question" id="yctpExpr">2 + 2 =</span>
+          <div class="lcd-input-box" id="yctpAnswer">?</div>
+        </div>
+
+        <div class="lcd-speech" id="eventMsg">Solve + and - first, then × and ÷ unlock!</div>
+      </div>
+
+      <div class="yctp-pad-grid" id="yctpKeypad">
+        <button type="button" class="pad-btn" data-key="7">7</button>
+        <button type="button" class="pad-btn" data-key="8">8</button>
+        <button type="button" class="pad-btn" data-key="9">9</button>
+        <button type="button" class="pad-btn" data-key="4">4</button>
+        <button type="button" class="pad-btn" data-key="5">5</button>
+        <button type="button" class="pad-btn" data-key="6">6</button>
+        <button type="button" class="pad-btn" data-key="1">1</button>
+        <button type="button" class="pad-btn" data-key="2">2</button>
+        <button type="button" class="pad-btn" data-key="3">3</button>
+        <button type="button" class="pad-btn btn-clear" data-key="C">C</button>
+        <button type="button" class="pad-btn" data-key="0">0</button>
+        <button type="button" class="pad-btn btn-minus" data-key="-">-</button>
+        <button type="button" class="pad-btn btn-ok" data-key="OK">OK!</button>
+      </div>
+    </div>
+
+    <div class="yctp-footer-bar">
+      <button type="button" class="yctp-reset-btn" onclick="initYctp()">NEW YCTP SESSION</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function updateNewYearCountdown() {
+    const now = new Date();
+    const nextYear = now.getFullYear() + 1;
+    const target = new Date(nextYear, 0, 1, 0, 0, 0);
+    const diff = Math.max(0, target - now);
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+    document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
+    document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
+  }
+
+  setInterval(updateNewYearCountdown, 1000);
+  updateNewYearCountdown();
+
+  const BEST_KEY = "bbplayonline_yctp_best";
+  let solved = 0;
+  let best = Number(localStorage.getItem(BEST_KEY) || 0);
+  let correctAnswer = 0;
+  let inputBuffer = "";
+  let isGameOver = false;
+
+  document.getElementById("bestCount").textContent = String(best);
+
+  function rnd(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function shakeTablet() {
+    const tablet = document.getElementById("yctpTablet");
+    tablet.classList.remove("shake");
+    void tablet.offsetWidth;
+    tablet.classList.add("shake");
+  }
+
+  function nextProblem() {
+    const num = solved + 1;
+    document.getElementById("problemTitle").textContent = "PROBLEM #" + num;
+
+    let a = 0;
+    let b = 0;
+    let op = "+";
+
+    if (solved < 3) {
+      document.getElementById("stageLabel").textContent = "+ / -";
+      document.getElementById("difficultyTag").textContent = "STAGE 1";
+      op = Math.random() < 0.5 ? "+" : "-";
+      a = rnd(1, 15);
+      b = rnd(1, 15);
+      if (op === "-" && b > a) {
+        const t = a;
+        a = b;
+        b = t;
+      }
+      correctAnswer = op === "+" ? a + b : a - b;
+    } else if (solved < 7) {
+      document.getElementById("stageLabel").textContent = "+ - × ÷";
+      document.getElementById("difficultyTag").textContent = "STAGE 2";
+      const ops = ["+", "-", "×", "÷"];
+      op = ops[rnd(0, ops.length - 1)];
+      if (op === "+") {
+        a = rnd(12, 45);
+        b = rnd(12, 45);
+        correctAnswer = a + b;
+      } else if (op === "-") {
+        a = rnd(20, 65);
+        b = rnd(5, a);
+        correctAnswer = a - b;
+      } else if (op === "×") {
+        a = rnd(2, 9);
+        b = rnd(2, 9);
+        correctAnswer = a * b;
+      } else {
+        b = rnd(2, 9);
+        correctAnswer = rnd(2, 9);
+        a = b * correctAnswer;
+      }
+    } else {
+      document.getElementById("stageLabel").textContent = "+ - × ÷";
+      document.getElementById("difficultyTag").textContent = "HARD!";
+      const ops = ["+", "-", "×", "÷"];
+      op = ops[rnd(0, ops.length - 1)];
+      if (op === "+") {
+        a = rnd(40, 160);
+        b = rnd(30, 160);
+        correctAnswer = a + b;
+      } else if (op === "-") {
+        a = rnd(50, 190);
+        b = rnd(15, 130);
+        correctAnswer = a - b;
+      } else if (op === "×") {
+        a = rnd(6, 15);
+        b = rnd(4, 14);
+        correctAnswer = a * b;
+      } else {
+        b = rnd(4, 14);
+        correctAnswer = rnd(4, 15);
+        a = b * correctAnswer;
+      }
+    }
+
+    document.getElementById("yctpExpr").textContent = a + " " + op + " " + b + " =";
+    inputBuffer = "";
+    document.getElementById("yctpAnswer").textContent = "?";
+
+    if (num === 4) {
+      document.getElementById("eventMsg").textContent = "Multiplication (×) and Division (÷) unlocked!";
+    }
+  }
+
+  function checkYctp() {
+    if (isGameOver) return;
+    if (inputBuffer === "" || inputBuffer === "-") {
+      document.getElementById("eventMsg").textContent = "Type a number first!";
+      shakeTablet();
+      return;
+    }
+
+    if (Number(inputBuffer) === correctAnswer) {
+      solved++;
+      document.getElementById("solvedCount").textContent = String(solved);
+      if (solved > best) {
+        best = solved;
+        document.getElementById("bestCount").textContent = String(best);
+        localStorage.setItem(BEST_KEY, String(best));
+      }
+      const quotes = [
+        "Great job! That's right!",
+        "You're doing fantastic!",
+        "Awesome! Next problem!",
+        "Incredible math skills!"
+      ];
+      document.getElementById("eventMsg").textContent = quotes[rnd(0, quotes.length - 1)];
+      nextProblem();
+    } else {
+      isGameOver = true;
+      document.getElementById("yctpTablet").classList.add("angry");
+      shakeTablet();
+      document.getElementById("eventMsg").textContent = "WRONG! Answer was " + correctAnswer + ". I HEAR EVERY DOOR YOU OPEN!";
+    }
+  }
+
+  function pressYctpKey(key) {
+    if (isGameOver) return;
+    if (key === "C") {
+      inputBuffer = "";
+    } else if (key === "BACK") {
+      inputBuffer = inputBuffer.slice(0, -1);
+    } else if (key === "OK") {
+      checkYctp();
+      return;
+    } else if (key === "-") {
+      if (inputBuffer === "") inputBuffer = "-";
+    } else if (/^[0-9]$/.test(key)) {
+      if (inputBuffer.length < 6) inputBuffer += key;
+    }
+    document.getElementById("yctpAnswer").textContent = inputBuffer === "" ? "?" : inputBuffer;
+  }
+
+  function initYctp() {
+    solved = 0;
+    isGameOver = false;
+    document.getElementById("solvedCount").textContent = "0";
+    document.getElementById("yctpTablet").classList.remove("angry");
+    document.getElementById("eventMsg").textContent = "Solve + and - first, then × and ÷ unlock!";
+    nextProblem();
+  }
+
+  document.getElementById("yctpKeypad").addEventListener("click", function (e) {
+    const btn = e.target.closest(".pad-btn");
+    if (!btn) return;
+    pressYctpKey(btn.getAttribute("data-key"));
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (
+      e.key === "F12" ||
+      (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "i" || e.key === "J" || e.key === "j"))
+    ) {
+      e.preventDefault();
+      runScreamer();
+      return;
+    }
+
+    if (e.key >= "0" && e.key <= "9") {
+      pressYctpKey(e.key);
+    } else if (e.key === "-") {
+      pressYctpKey("-");
+    } else if (e.key === "Backspace") {
+      pressYctpKey("BACK");
+    } else if (e.key === "Escape" || e.key.toLowerCase() === "c") {
+      pressYctpKey("C");
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (isGameOver) initYctp();
+      else pressYctpKey("OK");
+    }
+  });
+
+  initYctp();
+
+  (function () {
+    const canvas = document.getElementById("snowCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener("resize", function () {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const flakesCount = 50;
+    const flakes = [];
+
+    for (let i = 0; i < flakesCount; i++) {
+      flakes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 3 + 1.5,
+        speedY: Math.random() * 1.2 + 0.5,
+        speedX: Math.random() * 0.6 - 0.3,
+        opacity: Math.random() * 0.5 + 0.4
+      });
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 255, 255, " + f.opacity + ")";
+        ctx.fill();
+
+        f.y += f.speedY;
+        f.x += f.speedX + Math.sin(f.y * 0.01) * 0.3;
+
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width) f.x = 0;
+        if (f.x < 0) f.x = width;
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    drawSnow();
+  })();
+</script>
+
+<div id="f12Screamer">
+  <img src="image.png?v=2" alt="BALDI">
+</div>
+<audio id="screamerAudio" src="bal_screech.ogg" preload="auto"></audio>
+
+<script>
+  const screamerBox = document.getElementById("f12Screamer");
+  const screamerAudio = document.getElementById("screamerAudio");
+
+  function runScreamer() {
+screamerBox.classList.add("active");
+screamerAudio.currentTime = 0;
+screamerAudio.volume = 1.0;
+screamerAudio.play().catch(function () {});
+setTimeout(function () {
+screamerBox.classList.remove("active");
+screamerAudio.pause();
+}, 3500);
+}

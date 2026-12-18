@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baldi HTML Mods</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="description" content="Baldi on Unity WebGL! Play Baldi's Basics and its mods online directly in your browser—no downloads required. Play during computer class, upload your own mods, and much more!">
+<meta name="keywords" content="Baldi online, Baldi WebGL, Baldi HTML, Baldi in the browser, Baldi online mods, play Baldi during computer class">
+
+<style>
+  :root{
+    --bg:#1a1a1a;
+    --line:#2b2b2b;
+    --line-2:#4a4a4a;
+    --text:#f0f0f0;
+    --muted:#8a8a8a;
+    --green:#4caf50;
+    --green-2:#57bb5b;
+    --radius:4px;
+  }
+  
+
+
+  
+  
+  
+    .corner-title{
+    position:fixed;
+    top:16px;
+    left:20px;
+    z-index:100;
+    margin:0;
+    font-size:18px;
+    font-weight:700;
+    color:#fff;
+    text-shadow:0 2px 6px rgba(0,0,0,.85);
+    pointer-events:none;
+  }
+
+  @media (max-width:760px){
+    .corner-title{
+      position:static;
+      text-align:center;
+      margin-bottom:14px;
+      font-size:16px;
+    }
+  }
+
+  
+  
+
+  *{box-sizing:border-box}
+
+  html,body{min-height:100%}
+
+  html{
+    background:var(--bg) url("background.png") center / cover no-repeat fixed;
+  }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    padding:0;
+    background:rgba(20,20,20,.75);
+    color:var(--text);
+    font-family: 'Comic Relief', 'Comic Sans MS', cursive, sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    button, input, select, textarea {
+    font-family: inherit;
+  }
+
+
+  a{color:inherit;text-decoration:none}
+
+  .wrap{
+    max-width:1040px;
+    margin:0 auto;
+    padding:44px 24px 64px;
+  }
+
+  .top-bar{
+    display:flex;
+    justify-content:center;
+    margin-bottom:32px;
+  }
+
+  .mascot-wrap{
+    position:fixed;
+    top:-15px;
+    right:30px;
+    width:360px;
+    z-index:90;
+    pointer-events:none;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  /* Телик маськи :) */
+  .side-mascot{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+
+  .mascot-label{
+    margin-top:-45px;
+    padding:4px 12px;
+    border-radius:var(--radius);
+    background:rgba(26,26,26,.85);
+    border:1px solid var(--line-2);
+    color:#fff;
+    font-size:14px;
+    font-weight:700;
+    text-align:center;
+    text-shadow:0 2px 4px rgba(0,0,0,.85);
+    pointer-events:auto;
+    cursor:pointer;
+    transition:border-color .15s ease, background-color .15s ease;
+  }
+
+  .mascot-label:hover{
+    border-color:var(--green);
+    background:rgba(38,38,38,.95);
+  }
+
+
+  @media (max-width:1650px){
+    .mascot-wrap{
+      width:260px;
+      right:20px;
+    }
+  }
+
+  @media (max-width:1400px){
+    .mascot-wrap{
+      display:none;
+    }
+  }
+
+
+
+
+
+
+
+
+
+
+
+  .recommend-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    height:42px;
+    padding:0 24px;
+    border:none;
+    border-radius:var(--radius);
+    background:var(--green);
+    color:#fff;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:.02em;
+    cursor:pointer;
+    transition:background-color .15s ease;
+  }
+
+  .recommend-btn:hover{background:var(--green-2)}
+  .recommend-btn:active{background:#469c49}
+  
+  
+  
+  
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+    gap:34px 24px;
+  }
+
+  .card{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+  }
+
+  .thumb{
+    display:block;
+    aspect-ratio:16 / 9;
+    overflow:hidden;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:#111;
+    transition:border-color .15s ease;
+  }
+
+  .thumb img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    transition:transform .25s ease;
+  }
+
+  .card:hover .thumb{border-color:var(--line-2)}
+  .card:hover .thumb img{transform:scale(1.02)}
+  .card:hover .title{text-decoration:underline}
+  .card:focus-visible{outline:2px solid #6b9fd4;outline-offset:3px}
+
+  .title{
+    margin:12px 0 3px;
+    font-size:19px;
+    font-weight:700;
+    line-height:1.25;
+    letter-spacing:-.01em;
+    color:#fff;
+  }
+
+  .by{
+    margin:0 0 14px;
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  .start{
+    margin-top:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:40px;
+    border-radius:var(--radius);
+    background:var(--green);
+    color:#fff;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:.02em;
+    transition:background-color .15s ease;
+  }
+
+  .start:hover{background:var(--green-2)}
+  .start:active{background:#469c49}
+  
+  
+    .ai-badge{
+    margin-top:8px;
+    padding:5px 8px;
+    border-radius:var(--radius);
+    font-size:11.5px;
+    font-weight:600;
+    text-align:center;
+    line-height:1.3;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.04);
+    color:var(--muted);
+  }
+  
+  
+    .ai-badge.profanity-warn{
+    border:1px solid #ef4444;
+    background:rgba(239,68,68,.15);
+    color:#f87171;
+    font-weight:700;
+    letter-spacing:.03em;
+  }
+
+
+  .ai-badge.no-ai{
+    border-color:rgba(76,175,80,.35);
+    color:#81c784;
+  }
+
+  .ai-badge.partial-ai{
+    border-color:rgba(255,193,7,.35);
+    color:#ffd54f;
+  }
+
+  .ai-badge.full-ai{
+    border-color:rgba(244,67,54,.4);
+    color:#e57373;
+  }
+
+  
+
+  .modal-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.8);
+    z-index:9999;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+  }
+
+  .modal-overlay.active{display:flex}
+
+  .modal-box{
+    background:#1a1a1a;
+    border:1px solid var(--line-2);
+    border-radius:var(--radius);
+    padding:24px;
+    width:100%;
+    max-width:440px;
+    color:var(--text);
+    position:relative;
+  }
+
+  .modal-box h2{
+    margin:0 0 16px;
+    font-size:20px;
+    color:#fff;
+  }
+
+  .modal-close{
+    position:absolute;
+    top:12px;
+    right:14px;
+    background:none;
+    border:none;
+    color:var(--muted);
+    font-size:24px;
+    line-height:1;
+    cursor:pointer;
+  }
+
+  .modal-close:hover{color:#fff}
+
+  .form-group{margin-bottom:14px}
+
+  .form-group label{
+    display:block;
+    margin-bottom:6px;
+    font-size:13px;
+    color:#ccc;
+  }
+
+  .name-row{
+    display:flex;
+    gap:8px;
+  }
+
+  .form-group input,
+  .form-group select{
+    width:100%;
+    padding:10px 12px;
+    background:#111;
+    border:1px solid var(--line-2);
+    border-radius:var(--radius);
+    color:#fff;
+    font-family:inherit;
+    font-size:14px;
+  }
+
+  .form-group input:read-only{
+    opacity:.65;
+    cursor:not-allowed;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus{
+    outline:none;
+    border-color:var(--green);
+  }
+
+  .hide-name-btn{
+    padding:0 12px;
+    background:#262626;
+    color:#fff;
+    border:1px solid var(--line-2);
+    border-radius:var(--radius);
+    cursor:pointer;
+    font-family:inherit;
+    font-size:12px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+
+  .hide-name-btn.hidden-active{
+    background:var(--green);
+    border-color:var(--green);
+  }
+
+  .submit-mod-btn{
+    width:100%;
+    height:42px;
+    background:var(--green);
+    color:#fff;
+    border:none;
+    border-radius:var(--radius);
+    font-family:inherit;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:.02em;
+    cursor:pointer;
+    margin-top:6px;
+    transition:background-color .15s ease;
+  }
+
+  .submit-mod-btn:hover{background:var(--green-2)}
+  .submit-mod-btn:disabled{
+    background:#3a3a3a;
+    color:#8a8a8a;
+    cursor:not-allowed;
+  }
+
+  .form-status{
+    margin:10px 0 0;
+    font-size:13px;
+    text-align:center;
+    min-height:18px;
+  }
+
+  @media (max-width:760px){
+    html{background-attachment:scroll}
+    .wrap{padding:24px 16px 48px}
+    .grid{
+      grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+      gap:24px 12px;
+    }
+    .title{font-size:14px;margin-top:9px}
+    .by{font-size:11.5px;margin-bottom:10px}
+    .start{height:34px;font-size:12px}
+  }
+
+  .search-bar{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:0 0 26px;
+  }
+
+  .sort-bar{
+    display:flex;
+    gap:8px;
+    margin:0;
+  }
+
+  .sort-btn{
+    height:42px;
+    padding:0 18px;
+    background:#111;
+    border:1px solid var(--line-2);
+    border-radius:var(--radius);
+    color:var(--muted);
+    font-family:inherit;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+    transition:border-color .15s ease, color .15s ease, background-color .15s ease;
+  }
+
+  .sort-btn:hover{
+    border-color:var(--green);
+    color:#fff;
+  }
+
+  .sort-btn.active{
+    background:var(--green);
+    border-color:var(--green);
+    color:#fff;
+  }
+
+  
+  
+
+  .search-box{
+    position:relative;
+    width:100%;
+    max-width:420px;
+  }
+
+  .search-input{
+    width:100%;
+    height:42px;
+    padding:0 40px 0 38px;
+    background:#111;
+    border:1px solid var(--line-2);
+    border-radius:var(--radius);
+    color:#fff;
+    font-family:inherit;
+    font-size:14px;
+    outline:none;
+    transition:border-color .15s ease;
+  }
+
+  .search-input::placeholder{color:var(--muted)}
+  .search-input:focus{border-color:var(--green)}
+
+  .search-icon{
+    position:absolute;
+    left:13px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--muted);
+    font-size:14px;
+    pointer-events:none;
+  }
+
+  .search-clear{
+    position:absolute;
+    right:6px;
+    top:50%;
+    transform:translateY(-50%);
+    display:none;
+    width:28px;
+    height:28px;
+    padding:0;
+    background:none;
+    border:none;
+    border-radius:var(--radius);
+    color:var(--muted);
+    font-family:inherit;
+    font-size:18px;
+    line-height:1;
+    cursor:pointer;
+  }
+
+  .search-clear.visible{display:block}
+  .search-clear:hover{color:#fff}
+
+  .card.search-hidden{display:none}
+
+  .search-empty{
+    display:none;
+    margin:8px 0 0;
+    text-align:center;
+    color:var(--muted);
+    font-size:14px;
+  }
+
+  .search-empty.visible{display:block}
+
+  @media (max-width:760px){
+    .search-input{height:38px;font-size:13px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important}
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://bbplayonline.fun",
+      "name": "FGN",
+      "alternateName": ["fgnrulit", "fgn(rulit)"],
+      "jobTitle": "Game Modder & Web Developer",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "nagfi/masi prod"
+      },
+      "sameAs": [
+        "https://gamebanana.com/members/5552618"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "name": "Baldi HTML Mods (bbplayonline)",
+      "url": "https://bbplayonline.fun",
+      "author": {
+        "@id": "https://bbplayonline.fun"
+      },
+      "description": "Catalog of Baldi's Basics mods playable directly in the browser via WebGL."
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+
+<div class="wrap">
+  <div class="corner-title">PLAY WITH Baldi IN Google! HA-HA-HA! (archive site no original!)</div>
+  <div class="mascot-wrap">
+    <img src="TV.png?v=2" alt="Baldi" class="side-mascot">
+    <a href="/newyear" class="mascot-label">Merry Christmas 🎄</a>
+  </div>
+  <div class="top-bar">
+    <button type="button" class="recommend-btn" onclick="openModModal()">Recommend your own mod!</button>
+  </div>
+
+
+  <div class="search-bar">
+    <div class="search-box">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input type="search" id="modSearch" class="search-input" placeholder="Search mods or authors..." autocomplete="off" aria-label="Search mods by name or author">
+      <button type="button" class="search-clear" id="modSearchClear" aria-label="Clear search">&times;</button>
+    </div>
+    
+    
+      <div class="sort-bar">
+    <button type="button" class="sort-btn active" id="sortOldBtn" onclick="setSort('old')">OLD</button>
+    <button type="button" class="sort-btn" id="sortNewBtn" onclick="setSort('new')">NEW</button>
+  </div>
+
+    
+    
+  </div>
+
+  <div class="grid">
+
+    <a class="card" href="bb143" target="_blank" rel="noopener noreferrer">
+      <span class="thumb">
+        <img src="bb143.png" alt="Baldi's Basics Classic V1.4.3">
+      </span>
+      <h2 class="title">Baldi's Basics Classic V1.4.3</h2>
+      <p class="by">fgn(rulit) ☑️</p>
+      <span class="start">START!</span>
+      <span class="ai-badge no-ai">No, AI was not used.</span>
+    </a>
+
+    <a class="card" href="baild_custom/" target="_blank" rel="noopener noreferrer">
+      <span class="thumb">
+        <img src="baild_888.png" alt="BAILD! (Number Slop)">
+      </span>
+      <h2 class="title">BAILD! (Number Slop)</h2>
+      <p class="by">🥷</p>
+      <span class="start">START!</span>
+      <span class="ai-badge no-ai">No, AI was not used.</span>
+    </a>
+
+    <a class="card" href="derpybasic_custom/" target="_blank" rel="noopener noreferrer">
+      <span class="thumb">
+        <img src="Im6h.png" alt="Derpy's Basics!">
+      </span>
+      <h2 class="title">Derpy's Basics! ⚡</h2>
+      <p class="by">SylveonDev</p>
+      <span class="start">START!</span>
+      <span class="ai-badge no-ai">No, AI was not used.</span>
+    </a>
+
+    <a class="card" href="connies_baldis_custom/" target="_blank" rel="noopener noreferrer">
+      <span class="thumb">
+        <img src="baldimod1.png" alt="Connie's Baldi's Basics Remake">
+      </span>
+      <h2 class="title">Connie's Baldi's Basics Remake</h2>
+      <p class="by">Connierollstheball</p>
+      <span class="start">START!</span>
+      <span class="ai-badge no-ai">No, AI was not used.</span>
+    </a>
+
+<a class="card" href="174/" target="_blank" rel="noopener noreferrer">
+      <span class="thumb">
+        <img src="baldimod2.png" alt="bbigcr">
+      </span>
+      <h2 class="title">Baldi's Basics In Glitchy Colors Retaked</h2>
+      <p class="by">Danilazip</p>
+      <span class="start">START!</span>
+      <span class="ai-badge no-ai">Text/audio Only.</span>
+      <span class="ai-badge profanity-warn">WARNING: Acousticophobia!</span>
+    </a>
+    
+    
+    <a class="card" href="175/" target="_blank" rel="noopener noreferrer">
+      <span class="thumb">
+        <img src="baldimod3.png?v=2" alt="bbftv11_IMGV2">
+      </span>
+      <h2 class="title">Baldi's Basics Field Trip! V1.1</h2></h2>
+      <p class="by">fgn(rulit) ☑️</p>
+      <span class="start">START!</span>
+      <span class="ai-badge no-ai">No, AI was not used.</span>
+    </a>
+    
+    
+    <a class="card" href="176/" target="_blank" rel="noopener noreferrer">
+      <span class="thumb">
+        <img src="baldimod4.png" alt="IMG">
+      </span>
+      <h2 class="title">Baldi's Basics V1.7.4! (Classic)</h2></h2>
+      <p class="by">fgn(rulit) ☑️</p>
+      <span class="start">START!</span>
+      <span class="ai-badge no-ai">AI was used to a small extent.</span>
+    </a>
+    
+    <a class="card" href="177/" target="_blank" rel="noopener noreferrer">
+      <span class="thumb">
+        <img src="baldimod7.png" alt="IMG">
+      </span>
+      <h2 class="title">524 (top 1 slop)</h2></h2>
+      <p class="by">blugrin6918</p>
+      <span class="start">START!</span>
+      <span class="ai-badge no-ai">AI was used to a small extent.</span>
+    </a>
+    
+    
+    <a class="card" href="178/" target="_blank" rel="noopener noreferrer">
+      <span class="thumb">
+        <img src="baldimod8.png" alt="IMG">
+      </span>
+      <h2 class="title">3KUKI</h2></h2></h2>
+      <p class="by">Graphics Games</p>
+      <span class="start">START!</span>
+      <span class="ai-badge no-ai">No, AI was not used.</span>
+    </a>
+    
+  </div>
+
+  <p class="search-empty" id="searchEmpty">No mods found. Try another search.</p>
+</div>
+
+<div class="modal-overlay" id="modModal">
+  <div class="modal-box">
+    <button type="button" class="modal-close" onclick="closeModModal()">&times;</button>
+    <h2>Recommend your own mod!</h2>
+    <form id="modForm" method="POST">
+      <div class="form-group">
+        <label for="modName">Nickname (max 30 chars):</label>
+        <div class="name-row">
+          <input type="text" id="modName" name="Author" maxlength="30" placeholder="Nickname (no emojis)" required>
+          <button type="button" class="hide-name-btn" id="hideNameBtn" onclick="toggleHideName()">HIDE NAME</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="modAuthor">Mod Name (max 30 chars):</label>
+        <input type="text" id="modAuthor" name="author" maxlength="30" placeholder="Mod name (no emojis)" required>
+      </div>
+
+      <div class="form-group">
+        <label for="modPhoto">Photo (URL link):</label>
+        <input type="url" id="modPhoto" name="photo_url" placeholder="https://..." required>
+      </div>
+
+      <div class="form-group">
+        <label for="modProject">Unity project (download link):</label>
+        <input type="url" id="modProject" name="project_url" placeholder="https://..." required>
+      </div>
+
+      <div class="form-group">
+        <label for="modAi">Was the project created by AI?</label>
+        <select id="modAi" name="ai_usage" required>
+          <option value="No, AI was not used.">No, AI was not used.</option>
+          <option value="AI was used to a small extent">AI was used to a small extent</option>
+          <option value="Text/audio only">Text/audio only</option>
+          <option value="The mod was created entirely by AI.">The mod was created entirely by AI.</option>
+        </select>
+      </div>
+
+      <button type="submit" class="submit-mod-btn" id="submitModBtn">SEND MOD</button>
+      <p class="form-status" id="formStatus"></p>
+    </form>
+  </div>
+</div>
+
+  <script>
+  const GOOGLE_FORM_ID = "1FAIpQLSf7o_UgS7kED3k9V-B2OOZ6UIiJHbVXQo0qFYZKTujYsuZIXw";
+  const ENTRY_AUTHOR   = "entry.791615232";
+  const ENTRY_MOD_NAME = "entry.268685226";
+  const ENTRY_PHOTO    = "entry.1439347947";
+  const ENTRY_PROJECT  = "entry.1295324714";
+  const ENTRY_AI       = "entry.391578528";
+
+  const GOOGLE_FORM_URL = "https://docs.google.com" + "/forms/d/e/" + GOOGLE_FORM_ID + "/formResponse";
+  const COOLDOWN_MS = 10 * 60 * 60 * 1000;
+  const STORAGE_KEY = "bbplayonline_last_mod_submit";
+  let savedName = "";
+  let isNameHidden = false;
+  let cooldownTimer = null;
+
+  function cleanTextInput(el) {
+    if (el.readOnly) return;
+    el.value = el.value.replace(/[^a-zA-Zа-яА-ЯёЁ0-9\s._\-!()'"]/g, "").slice(0, 30);
+  }
+
+  document.getElementById("modName").addEventListener("input", function() {
+    cleanTextInput(this);
+  });
+
+  document.getElementById("modAuthor").addEventListener("input", function() {
+    cleanTextInput(this);
+  });
+
+  function formatRemainingTime(ms) {
+    const totalSec = Math.ceil(ms / 1000);
+    const hrs = Math.floor(totalSec / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    return hrs + "h " + String(mins).padStart(2, "0") + "m " + String(secs).padStart(2, "0") + "s";
+  }
+
+  function updateCooldownState() {
+    const btn = document.getElementById("submitModBtn");
+    const status = document.getElementById("formStatus");
+    const lastSubmit = Number(localStorage.getItem(STORAGE_KEY) || 0);
+    const remaining = COOLDOWN_MS - (Date.now() - lastSubmit);
+
+    if (remaining > 0) {
+      btn.disabled = true;
+      btn.textContent = "WAIT " + formatRemainingTime(remaining);
+      status.style.color = "#8a8a8a";
+      status.textContent = "You can submit another mod in " + formatRemainingTime(remaining);
+      return true;
+    } else {
+      if (cooldownTimer) {
+        clearInterval(cooldownTimer);
+        cooldownTimer = null;
+      }
+      btn.disabled = false;
+      btn.textContent = "SEND MOD";
+      if (status.textContent.startsWith("You can submit")) {
+        status.textContent = "";
+      }
+      return false;
+    }
+  }
+
+  function startCooldownWatcher() {
+    if (cooldownTimer) clearInterval(cooldownTimer);
+    if (updateCooldownState()) {
+      cooldownTimer = setInterval(updateCooldownState, 1000);
+    }
+  }
+
+  function openModModal() {
+    document.getElementById("modModal").classList.add("active");
+    startCooldownWatcher();
+  }
+
+  function closeModModal() {
+    document.getElementById("modModal").classList.remove("active");
+    if (cooldownTimer) {
+      clearInterval(cooldownTimer);
+      cooldownTimer = null;
+    }
+  }
+
+  function toggleHideName() {
+    const input = document.getElementById("modName");
+    const btn = document.getElementById("hideNameBtn");
+    isNameHidden = !isNameHidden;
+
+    if (isNameHidden) {
+      savedName = input.value;
+      input.value = "🥷";
+      input.readOnly = true;
+      btn.textContent = "SHOW NAME";
+      btn.classList.add("hidden-active");
+    } else {
+      input.readOnly = false;
+      input.value = savedName;
+      btn.textContent = "HIDE NAME";
+      btn.classList.remove("hidden-active");
+    }
+  }
+
+  document.getElementById("modModal").addEventListener("click", function(e) {
+    if (e.target === this) closeModModal();
+  });
+
+  document.getElementById("modForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    if (updateCooldownState()) return;
+
+    const form = e.target;
+    const status = document.getElementById("formStatus");
+    const btn = document.getElementById("submitModBtn");
+
+    btn.disabled = true;
+    btn.textContent = "SENDING...";
+
+    const params = new URLSearchParams();
+    params.append(ENTRY_AUTHOR, document.getElementById("modName").value);
+    params.append(ENTRY_MOD_NAME, document.getElementById("modAuthor").value);
+    params.append(ENTRY_PHOTO, document.getElementById("modPhoto").value);
+    params.append(ENTRY_PROJECT, document.getElementById("modProject").value);
+    params.append(ENTRY_AI, document.getElementById("modAi").value);
+
+    try {
+      await fetch(GOOGLE_FORM_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: params.toString()
+      });
+
+      localStorage.setItem(STORAGE_KEY, String(Date.now()));
+      status.style.color = "#4caf50";
+      status.textContent = "Sent! Thank you for recommending your mod!";
+      form.reset();
+      savedName = "";
+      if (isNameHidden) {
+        isNameHidden = false;
+        const input = document.getElementById("modName");
+        const hideBtn = document.getElementById("hideNameBtn");
+        input.readOnly = false;
+        hideBtn.textContent = "HIDE NAME";
+        hideBtn.classList.remove("hidden-active");
+      }
+      startCooldownWatcher();
+      setTimeout(function() {
+        closeModModal();
+      }, 1800);
+    } catch (err) {
+      status.style.color = "#ff5252";
+      status.textContent = "Network error. Check your connection.";
+      btn.disabled = false;
+      btn.textContent = "SEND MOD";
+    }
+  });
+</script>
+
+<script>
+/* ===== SEARCH (added) ===== */
+(function(){
+  var input = document.getElementById("modSearch");
+  var clearBtn = document.getElementById("modSearchClear");
+  var empty = document.getElementById("searchEmpty");
+  if (!input) return;
+
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".grid .card"));
+  var data = cards.map(function(card){
+    var titleEl = card.querySelector(".title");
+    var byEl = card.querySelector(".by");
+    var text = ((titleEl ? titleEl.textContent : "") + " " + (byEl ? byEl.textContent : "")).toLowerCase();
+    return { el: card, text: text };
+  });
+
+  function apply(){
+    var words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    var visible = 0;
+
+    data.forEach(function(item){
+      var match = words.every(function(w){ return item.text.indexOf(w) !== -1; });
+      item.el.classList.toggle("search-hidden", !match);
+      if (match) visible++;
+    });
+
+    clearBtn.classList.toggle("visible", input.value.length > 0);
+    if (empty) empty.classList.toggle("visible", visible === 0);
+  }
+
+  input.addEventListener("input", apply);
+
+  input.addEventListener("keydown", function(e){
+    if (e.key === "Escape" || e.key === "Esc") {
+      input.value = "";
+      apply();
+    }
+  });
+
+  clearBtn.addEventListener("click", function(){
+    input.value = "";
+    apply();
+    input.focus();
+  });
+
+  apply();
+})();
+</script>
+
+<canvas id="snowCanvas"></canvas>
+<style>
+  #snowCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+  }
+</style>
+<script>
+  (function () {
+    const canvas = document.getElementById("snowCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener("resize", function () {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const flakesCount = 45;
+    const flakes = [];
+
+    for (let i = 0; i < flakesCount; i++) {
+      flakes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 3 + 1.5,
+        speedY: Math.random() * 1.2 + 0.5,
+        speedX: Math.random() * 0.6 - 0.3,
+        opacity: Math.random() * 0.5 + 0.4
+      });
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 255, 255, " + f.opacity + ")";
+        ctx.fill();
+
+        f.y += f.speedY;
+        f.x += f.speedX + Math.sin(f.y * 0.01) * 0.3;
+
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width) f.x = 0;
+        if (f.x < 0) f.x = width;
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    drawSnow();
+  })();
+</script>
+
+
+<script>
+  (function () {
+    const grid = document.querySelector(".grid");
+    if (!grid) return;
+
+    const originalCards = Array.from(grid.querySelectorAll(".card"));
+    const oldBtn = document.getElementById("sortOldBtn");
+    const newBtn = document.getElementById("sortNewBtn");
+
+    window.setSort = function (mode) {
+      const list = mode === "new" ? originalCards.slice().reverse() : originalCards;
+      list.forEach(function (card) {
+        grid.appendChild(card);
+      });
+
+      if (oldBtn) oldBtn.classList.toggle("active", mode === "old");
+      if (newBtn) newBtn.classList.toggle("active", mode === "new");
+    };
+  })();
+</script>
+
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"3211036c986d48c6847bfeb00e2e24fa","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html> 
